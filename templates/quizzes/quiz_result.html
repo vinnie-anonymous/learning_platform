@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>{{ quiz.title }} result</h1><p>You scored <strong>{{ score_percent }}%</strong> ({{ correct }}/{{ total }} correct).</p><a class="button" href="{% url 'courses:detail' course.slug %}">Return to course</a>{% endblock %}

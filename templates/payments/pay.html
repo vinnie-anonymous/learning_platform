@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pay for {{ course.title }}</h2>
+<p>Amount: <strong>KES {{ course.price }}</strong></p>
+
+{% if messages %}
+  {% for message in messages %}<p style="color: red;">{{ message }}</p>{% endfor %}
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Send M-Pesa prompt to my phone</button>
+</form>
+{% endblock %}

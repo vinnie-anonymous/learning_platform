@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Check your phone</h2>
+<p>We've sent an M-Pesa STK prompt to your phone for <strong>{{ course.title }}</strong>. Enter your PIN to complete payment.</p>
+<p id="status-text">Waiting for confirmation…</p>
+
+<script>
+async function poll() {
+  const res = await fetch("{% url 'payments:check_status' course.slug %}");
+  const data = await res.json();
+  const el = document.getElementById("status-text");
+  if (data.status === "completed") {
+    el.textContent = "Payment confirmed! Redirecting…";
+    window.location.href = "{% url 'courses:detail' course.slug %}";
+  } else if (data.status === "failed" || data.status === "cancelled") {
+    el.textContent = "Payment " + data.status + ": " + (data.result_desc || "");
+  } else {
+    setTimeout(poll, 3000);
+  }
+}
+poll();
+</script>
+{% endblock %}
